@@ -1,0 +1,39 @@
+services:
+  backend:
+    build: ./backend
+    image: it-helpdesk-backend:latest
+    restart: unless-stopped
+    environment:
+      DB_PATH: ${DB_PATH:-/data/helpdesk.db}
+    expose:
+      - "5000"
+    volumes:
+      - it-helpdesk-data:/data
+    networks:
+      - app-net
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:5000/health').read()\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  loadbalancer:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8090}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+    networks:
+      - app-net
+
+volumes:
+  it-helpdesk-data:
+
+networks:
+  app-net:
+    driver: bridge

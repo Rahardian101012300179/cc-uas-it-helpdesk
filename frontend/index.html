@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Helpdesk &mdash; Campus Tickets</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>IT Helpdesk &mdash; Campus Tickets</h1>
+    <p class="sub">Containerized stack behind an nginx load balancer</p>
+  </div>
+  <div class="badge-wrap">
+    <span class="badge" id="handled-badge" title="Container that served the last request">X-Handled-By: &ndash;</span>
+    <button id="ping-btn" type="button">Ping Server</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>New Ticket</h2>
+    <form id="create-form" class="grid">
+      <label>Title<input id="f-title" type="text" required maxlength="120"></label>
+      <label>Reporter<input id="f-reporter" type="text" required maxlength="80"></label>
+      <label>Category<select id="f-category" required></select></label>
+      <label>Priority
+        <select id="f-priority" required>
+          <option value="Low">Low</option>
+          <option value="Med" selected>Med</option>
+          <option value="High">High</option>
+        </select>
+      </label>
+      <label class="wide">Description<textarea id="f-description" rows="3" required maxlength="500"></textarea></label>
+      <div class="actions wide">
+        <button type="submit">Create Ticket</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Tickets</h2>
+    <div class="filters">
+      <label>Status
+        <select id="filter-status">
+          <option value="">All</option>
+          <option value="Open">Open</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </label>
+      <label>Priority
+        <select id="filter-priority">
+          <option value="">All</option>
+          <option value="Low">Low</option>
+          <option value="Med">Med</option>
+          <option value="High">High</option>
+        </select>
+      </label>
+      <label>Category<select id="filter-category"><option value="">All</option></select></label>
+      <button id="refresh-btn" type="button">Refresh</button>
+    </div>
+    <p class="meta" id="summary">Loading&hellip;</p>
+    <p class="notice" id="notice" role="status"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Title</th><th>Category</th><th>Priority</th>
+          <th>Status</th><th>Reporter</th><th>Updated</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="ticket-rows"></tbody>
+    </table>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
