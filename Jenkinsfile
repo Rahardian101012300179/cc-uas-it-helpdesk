@@ -25,10 +25,10 @@ pipeline {
 
         stage('Build & Scale Deploy') {
             steps {
-                sh 'docker compose up -d --build --scale backend=2'
-                sh 'docker compose restart loadbalancer'
+                sh 'docker compose -p cc-uas-it-helpdesk up -d --build --scale backend=2 backend'
+                sh 'docker compose -p cc-uas-it-helpdesk restart loadbalancer'
             }
-        }
+        }   
 
         stage('Health Check Verification') {
             steps {
