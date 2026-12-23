@@ -10,8 +10,8 @@ Aplikasi **Helpdesk Tiket Gangguan IT Kampus** berbasis arsitektur *multi-contai
 | :--- | :--- | :--- | :--- |
 | 1 | Rahardian Rafi Satria Hutama | 101012300179 | Backend & Compose/Nginx |
 | 2 | M. Rahim A. Malik. M | 101012330099 | CI/CD Jenkins & k6 |
-| 3 | Fajar Hafizh Zakarya | 101012300412 | Frontend UI |
-| 4 | Mochamad Torie Prasetya | 101012330386 | Dokumentasi & Testing |
+| 3 | Fajar Hafizh Zakarya | 101012300412 | Dokumentasi & Testing |
+| 4 | Mochamad Torie Prasetya | 101012330386 | Frontend UI |
 
 ---
 
